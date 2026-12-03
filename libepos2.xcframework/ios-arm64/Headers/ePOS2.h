@@ -1,7 +1,7 @@
 //
-//  Copyright (C) Seiko Epson Corporation 2016 - 2025. All rights reserved.
+//  Copyright (C) Seiko Epson Corporation 2016 - 2026. All rights reserved.
 //
-//  ePOS SDK Ver.2.36.0
+//  ePOS SDK Ver.2.39.0
 
 #ifdef __OBJC__
 #import <Foundation/Foundation.h>
@@ -872,6 +872,7 @@ enum Epos2PrinterSettingPrintSpeed : int {
 @class Epos2LFCPrinterStatusInfo;
 @class Epos2HybridPrinterStatusInfo;
 @class Epos2CATAuthorizeResult;
+@class Epos2CATCheckCardResult;
 @class Epos2CATDirectIOResult;
 @class Epos2CATCashDepositResult;
 @class Epos2MSRData;
@@ -986,6 +987,11 @@ enum Epos2PrinterSettingPrintSpeed : int {
 - (void) onCChangerDispense:(Epos2CashChanger *)cchangerObj code:(int)code;
 @end
 
+@protocol Epos2CChangerOpenDrawerDelegate <NSObject>
+@required
+- (void) onCChangerOpenDrawer:(Epos2CashChanger *)cchangerObj code:(int)code;
+@end
+
 @protocol Epos2CChangerCollectDelegate <NSObject>
 @required
 - (void) onCChangerCollect:(Epos2CashChanger *)cchangerObj code:(int)code;
@@ -1036,9 +1042,19 @@ enum Epos2PrinterSettingPrintSpeed : int {
 - (void) onCATAuthorizeCompletion:(Epos2CAT *)catObj code:(int)code sequence:(long)sequence service:(int)service result:(Epos2CATAuthorizeResult *)result;
 @end;
 
+@protocol Epos2CATCheckCardDelegate <NSObject>
+@required
+- (void) onCATCheckCard:(Epos2CAT *)catObj code:(int)code sequence:(long)sequence service:(int)service result:(Epos2CATCheckCardResult *)result;
+@end;
+
 @protocol Epos2CATAccessDailyLogDelegate <NSObject>
 @required
 - (void) onCATAccessDailyLog:(Epos2CAT *)catObj code:(int)code sequence:(long)sequence service:(int)service dailyLog:(NSArray *)dailyLog;
+@end;
+
+@protocol Epos2CATAccessDailyLogExDelegate <NSObject>
+@required
+- (void) onCATAccessDailyLogEx:(Epos2CAT *)catObj code:(int)code sequence:(long)sequence service:(int)service dailyLog:(NSArray *)dailyLog additionalSecurityInformation:(NSString *)asi;
 @end;
 
 @protocol Epos2CATDirectIOCommandReplyDelegate <NSObject>
@@ -1541,6 +1557,7 @@ enum Epos2PrinterSettingPrintSpeed : int {
 - (void) setCashCountEventDelegate:(id<Epos2CChangerCashCountDelegate>)delegate;
 - (void) setDepositEventDelegate:(id<Epos2CChangerDepositDelegate>)delegate;
 - (void) setDispenseEventDelegate:(id<Epos2CChangerDispenseDelegate>)delegate;
+- (void) setOpenDrawerEventDelegate:(id<Epos2CChangerOpenDrawerDelegate>)delegate;
 - (void) setCollectEventDelegate:(id<Epos2CChangerCollectDelegate>)delegate;
 - (void) setCommandReplyEventDelegate:(id<Epos2CChangerCommandReplyDelegate>)delegate;
 - (void) setDirectIOCommandReplyEventDelegate:(id<Epos2CChangerDirectIOCommandReplyDelegate>)delegate;
@@ -1594,6 +1611,19 @@ enum Epos2PrinterSettingPrintSpeed : int {
 @property(nonatomic, readonly, getter=getTransactionType) NSString * transactionType;
 @end
 
+@interface Epos2CATCheckCardResult : NSObject
+@property(nonatomic, readonly, copy, getter=getAccountNumber) NSString * accountNumber;
+@property(nonatomic, readonly, getter=getSettledAmount) long settledAmount;
+@property(nonatomic, readonly, copy, getter=getSlipNumber) NSString * slipNumber;
+@property(nonatomic, readonly, copy, getter=getKid) NSString * kid;
+@property(nonatomic, readonly, copy, getter=getApprovalCode) NSString * approvalCode;
+@property(nonatomic, readonly, copy, getter=getTransactionNumber) NSString * transactionNumber;
+@property(nonatomic, readonly, getter=getPaymentCondition) int paymentCondition;
+@property(nonatomic, readonly, getter=getBalance) long balance;
+@property(nonatomic, readonly, getter=getAdditionalSecurityInformation) NSString * additionalSecurityInformation;
+@property(nonatomic, readonly, getter=getTransactionType) NSString * transactionType;
+@end
+
 @interface Epos2CATDailyLog : NSObject
 @property(nonatomic, readonly, copy, getter=getKid) NSString * kid;
 @property(nonatomic, readonly, getter=getSalesCount) long long salesCount;
@@ -1642,6 +1672,7 @@ enum Epos2PrinterSettingPrintSpeed : int {
 - (int) authorizeRefund:(int)service totalAmount:(long)totalAmount amount:(long)amount tax:(long)tax sequence:(long)sequence additionalSecurityInformation:(NSString*) asi;
 - (int) authorizeCompletion:(int)service totalAmount:(long)totalAmount sequence:(long)sequence;
 - (int) authorizeCompletion:(int)service totalAmount:(long)totalAmount amount:(long)amount tax:(long)tax sequence:(long)sequence additionalSecurityInformation:(NSString*) asi;
+- (int) checkCard:(int)service sequence:(long)sequence additionalSecurityInformation:(NSString*) asi;
 - (int) accessDailyLog:(int)service sequence:(long)sequence;
 - (int) accessDailyLog:(int)service sequence:(long)sequence dailyLogType:(NSString *)dailyLogType additionalSecurityInformation:(NSString*) asi;
 - (int) sendDirectIOCommand:(long)command data:(long)data string:(NSString *)string service:(int)service;
@@ -1656,7 +1687,9 @@ enum Epos2PrinterSettingPrintSpeed : int {
 - (void) setAuthorizeVoidEventDelegate:(id<Epos2CATAuthorizeVoidDelegate>)delegate;
 - (void) setAuthorizeRefundEventDelegate:(id<Epos2CATAuthorizeRefundDelegate>)delegate;
 - (void) setAuthorizeCompletionEventDelegate:(id<Epos2CATAuthorizeCompletionDelegate>)delegate;
+- (void) setCheckCardEventDelegate:(id<Epos2CATCheckCardDelegate>)delegate;
 - (void) setAccessDailyLogEventDelegate:(id<Epos2CATAccessDailyLogDelegate>)delegate;
+- (void) setAccessDailyLogExEventDelegate:(id<Epos2CATAccessDailyLogExDelegate>)delegate;
 - (void) setDirectIOCommandReplyEventDelegate:(id<Epos2CATDirectIOCommandReplyDelegate>)delegate;
 - (void) setStatusUpdateEventDelegate:(id<Epos2CATStatusUpdateDelegate>)delegate;
 - (void) setDirectIOEventDelegate:(id<Epos2CATDirectIODelegate>)delegate;

@@ -6,19 +6,19 @@
 	<dict>
 		<key>ios-arm64/Headers/ePOS2.h</key>
 		<data>
-		Js86p44I3q+R/g75vf1k8x2N7sY=
+		ilRp1+c9mg77CNseTqOVicCzvEw=
 		</data>
 		<key>ios-arm64/libepos2.a</key>
 		<data>
-		/D1GeBlGAziVsQavPQUgbpqeaAc=
+		HJT6thaBvd8HYrRfRf4IVxlo4EQ=
 		</data>
 		<key>ios-arm64_x86_64-simulator/Headers/ePOS2.h</key>
 		<data>
-		Js86p44I3q+R/g75vf1k8x2N7sY=
+		ilRp1+c9mg77CNseTqOVicCzvEw=
 		</data>
 		<key>ios-arm64_x86_64-simulator/libepos2.a</key>
 		<data>
-		ZP0iZnCgwGEuKH+nKIflqBm1ztI=
+		SQppptv01gTUp0ZHgBrY9iUhnzw=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -27,44 +27,44 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Js86p44I3q+R/g75vf1k8x2N7sY=
+			ilRp1+c9mg77CNseTqOVicCzvEw=
 			</data>
 			<key>hash2</key>
 			<data>
-			hRTVG71sSWquKNIT0GXQd+uOf+q6pzV8f+ZZtFG+xCo=
+			jwslNFLNf77sWN3pNB98oJ0mYyxVf+b8DyibVDQWaRQ=
 			</data>
 		</dict>
 		<key>ios-arm64/libepos2.a</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			/D1GeBlGAziVsQavPQUgbpqeaAc=
+			HJT6thaBvd8HYrRfRf4IVxlo4EQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			MVwvOz583TitJrVuFkn6x0auSG6Jzgw6kPmi72viF/U=
+			ps7oNyz2YNGkXzffov7IS6vpx1P/MufWqXXyWdniSvI=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/Headers/ePOS2.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			Js86p44I3q+R/g75vf1k8x2N7sY=
+			ilRp1+c9mg77CNseTqOVicCzvEw=
 			</data>
 			<key>hash2</key>
 			<data>
-			hRTVG71sSWquKNIT0GXQd+uOf+q6pzV8f+ZZtFG+xCo=
+			jwslNFLNf77sWN3pNB98oJ0mYyxVf+b8DyibVDQWaRQ=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/libepos2.a</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			ZP0iZnCgwGEuKH+nKIflqBm1ztI=
+			SQppptv01gTUp0ZHgBrY9iUhnzw=
 			</data>
 			<key>hash2</key>
 			<data>
-			3CwYq1L4lwH64rqs7hsRNnNFWYno6B/myiuU/lHBOnA=
+			7wnRKFAJD/tT/QlOQeysCofzxXwthgY6hjc05OJ+9x0=
 			</data>
 		</dict>
 	</dict>
